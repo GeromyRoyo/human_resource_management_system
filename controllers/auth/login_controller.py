@@ -22,3 +22,5 @@ def register():
         # then redirect to login.
         return redirect(url_for('main.login'))
     return render_template('auth/register.html')
+
+
