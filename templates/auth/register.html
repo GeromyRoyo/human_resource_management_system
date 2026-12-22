@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F0F0F">
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth/auth.css') }}">
+</head>
+<body>
+
+<main class="auth-card auth-card--wide">
+    <div class="icon-badge" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+    </div>
+
+    <h1>Create account</h1>
+    <p class="subtitle">Fill in your details to get started</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert--{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('main.register') }}">
+      <div class="form-row">
+        <div class="field">
+            <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                <input class="input" type="text" id="full-name" name="full_name"
+                       value="{{ request.form.get('full_name', '') }}"
+                       placeholder=" " autocomplete="name" required autofocus>
+                <label for="full-name">Full name</label>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+                <input class="input" type="email" id="email" name="email"
+                       value="{{ request.form.get('email', '') }}"
+                       placeholder=" " autocomplete="email" required>
+                <label for="email">Email</label>
+            </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+            <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                <input class="input" type="password" id="password" name="password"
+                       placeholder=" " autocomplete="new-password" minlength="8" required>
+                <label for="password">Password</label>
+                <button type="button" class="toggle-password" data-toggle="password" aria-label="Show password">Show</button>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                <input class="input" type="password" id="confirm-password" name="confirm_password"
+                       placeholder=" " autocomplete="new-password" required>
+                <label for="confirm-password">Confirm password</label>
+                <button type="button" class="toggle-password" data-toggle="confirm-password" aria-label="Show password">Show</button>
+            </div>
+        </div>
+      </div>
+
+        <button class="btn" type="submit">Register</button>
+    </form>
+
+    <p class="switch">Already have an account? <a href="{{ url_for('main.login') }}">Login</a></p>
+</main>
+
+<script>
+    document.querySelectorAll("[data-toggle]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            var input = document.getElementById(button.dataset.toggle);
+            var show = input.type === "password";
+            input.type = show ? "text" : "password";
+            button.textContent = show ? "Hide" : "Show";
+            button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        });
+    });
+</script>
+
+</body>
+</html>
