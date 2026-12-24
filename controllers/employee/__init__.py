@@ -1,1 +1,1 @@
-from . import dashboard_controller
+from . import dashboard_controller, attendance_controller, payroll_controller

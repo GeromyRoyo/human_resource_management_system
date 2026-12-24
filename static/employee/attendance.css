@@ -1,0 +1,258 @@
+/* Employee attendance page — loaded only by templates/employee/attendance.html
+   Shared layout/navigation styles live in static/shared/navigation.css */
+
+/* ---------- Page head (inside topbar) ---------- */
+.page-head { padding: 0; }
+.page-head h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+.page-head p { margin: 0; color: #a3a3a3; font-size: 14.5px; }
+
+/* ---------- Summary cards ---------- */
+.att-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.stat-card {
+    padding: 20px;
+    background: #161616;
+    border: 1px solid #262626;
+    border-radius: 14px;
+}
+.stat-label { color: #a3a3a3; font-size: 15px; font-weight: 500; }
+.stat-value { margin-top: 8px; font-size: 26px; font-weight: 700; }
+
+.stat-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    background: #1e1e1e;
+    color: #a3a3a3;
+}
+.stat-icon--green { background: rgba(16, 185, 129, .15); color: #34d399; }
+.stat-icon--amber { background: rgba(245, 158, 11, .15); color: #fbbf24; }
+.stat-icon--violet { background: rgba(139, 92, 246, .15); color: #a78bfa; }
+.stat-icon--rose { background: rgba(244, 63, 94, .14); color: #fb7185; }
+
+/* ---------- Panels ---------- */
+.panel {
+    padding: 20px;
+    background: #161616;
+    border: 1px solid #262626;
+    border-radius: 14px;
+}
+
+.panel-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+.panel-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+.panel-link {
+    margin-left: auto;
+    color: #60a5fa;
+    font-size: 13px;
+    font-weight: 500;
+}
+.panel-link:hover { text-decoration: underline; }
+
+/* ---------- Today details + actions ---------- */
+.att-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+    align-items: start;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #222222;
+}
+.detail-row--last { border-bottom: 0; }
+
+.detail-label { color: #a3a3a3; font-size: 13.5px; }
+.detail-value { color: #f5f5f5; font-size: 14px; font-weight: 600; }
+
+.att-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.btn-primary {
+    flex: 1;
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: #2563eb;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+}
+.btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+.btn-primary:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+
+.btn-outline {
+    flex: 1;
+    height: 44px;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    background: transparent;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .18s ease, background .18s ease;
+}
+.btn-outline:hover { border-color: #ffffff; background: #1e1e1e; }
+.btn-outline:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---------- Status pills ---------- */
+.status-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.status-pill--green { background: rgba(16, 185, 129, .15); color: #34d399; }
+.status-pill--amber { background: rgba(245, 158, 11, .15); color: #fbbf24; }
+.status-pill--violet { background: rgba(139, 92, 246, .15); color: #a78bfa; }
+.status-pill--rose { background: rgba(244, 63, 94, .14); color: #fb7185; }
+.status-pill--neutral { background: #262626; color: #a3a3a3; }
+
+/* ---------- This week list ---------- */
+.week-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.week-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #222222;
+}
+.week-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+
+.week-day { font-size: 14px; font-weight: 600; color: #f5f5f5; }
+.week-date { color: #737373; font-size: 12.5px; }
+.week-item .status-pill { margin-left: auto; }
+
+/* ---------- Recent records table ---------- */
+.table-panel { margin-top: 16px; }
+
+.table-wrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+}
+
+th {
+    padding: 10px 12px;
+    border-bottom: 1px solid #262626;
+    color: #737373;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #222222;
+    color: #e5e5e5;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: #1a1a1a; }
+
+/* ---------- Working hours intro ---------- */
+.hours-panel { margin-top: 16px; }
+
+.hours-intro {
+    margin: 0 0 18px;
+    max-width: 130ch;
+    color: #a3a3a3;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.hours-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.hour-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: #0f0f0f;
+    border: 1px solid #262626;
+    border-radius: 12px;
+}
+.hour-item .stat-icon { margin-bottom: 0; flex: none; }
+
+.hour-label {
+    margin: 0;
+    color: #737373;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.hour-time {
+    margin: 3px 0 2px;
+    color: #f5f5f5;
+    font-size: 16px;
+    font-weight: 700;
+}
+.hour-text { margin: 0; color: #a3a3a3; font-size: 13px; line-height: 1.45; }
+
+/* ---------- Responsive attendance content ---------- */
+@media (max-width: 1100px) {
+    .att-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 980px) {
+    .att-layout { grid-template-columns: 1fr; }
+    .hours-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+    .att-stats { grid-template-columns: 1fr; }
+    .att-actions { flex-direction: column; }
+}

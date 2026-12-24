@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F0F0F">
+    <title>Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/navigation.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='employee/attendance.css') }}">
+</head>
+<body>
+
+<div class="app-layout">
+    {% include 'shared/navigation.html' %}
+
+    <main class="app-main">
+        <header class="topbar">
+            <section class="page-head">
+                <h1>Attendance</h1>
+                <p>Track your daily attendance</p>
+            </section>
+        </header>
+
+        <section class="att-stats" aria-label="Summary">
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--green" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+                </span>
+                <p class="stat-label">Present this month</p>
+                <p class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--amber" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+                <p class="stat-label">Late this month</p>
+                <p class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--violet" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </span>
+                <p class="stat-label">On leave this month</p>
+                <p class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--rose" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                </span>
+                <p class="stat-label">Absent this month</p>
+                <p class="stat-value">0</p>
+            </div>
+        </section>
+        <section class="panel hours-panel" aria-labelledby="hours-title">
+            <div class="panel-head">
+                <h2 id="hours-title">Working hours</h2>
+            </div>
+
+            <p class="hours-intro">Our daily working hours start at 8:00 AM (opening) and end at 5:00 PM (closing), with a 1-hour lunch break from 12:00 PM to 1:00 PM. Please clock in on or before opening time and clock out at closing time. Total working hours per day: 8 hours.</p>
+
+            <div class="hours-grid">
+                <div class="hour-item">
+                    <span class="stat-icon stat-icon--green" aria-hidden="true">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                    </span>
+                    <div>
+                        <p class="hour-label">Opening</p>
+                        <p class="hour-time">8:00 AM</p>
+                        <p class="hour-text">Clock in at or before 8:00 AM.</p>
+                    </div>
+                </div>
+
+                <div class="hour-item">
+                    <span class="stat-icon stat-icon--amber" aria-hidden="true">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                    </span>
+                    <div>
+                        <p class="hour-label">Break</p>
+                        <p class="hour-time">12:00 PM – 1:00 PM</p>
+                        <p class="hour-text">1-hour lunch break.</p>
+                    </div>
+                </div>
+
+                <div class="hour-item">
+                    <span class="stat-icon stat-icon--violet" aria-hidden="true">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </span>
+                    <div>
+                        <p class="hour-label">Closing</p>
+                        <p class="hour-time">5:00 PM</p>
+                        <p class="hour-text">Clock out at the end of your shift.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="att-layout">
+            <!-- Today: replace the placeholder values with backend data later -->
+            <article class="panel" aria-labelledby="today-title">
+                <div class="panel-head">
+                    <h2 id="today-title">Today</h2>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Date</span>
+                    <span class="detail-value">—</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Status</span>
+                    <span class="status-pill status-pill--neutral">Not clocked in</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Clock in</span>
+                    <span class="detail-value">—</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Clock out</span>
+                    <span class="detail-value">—</span>
+                </div>
+                <div class="detail-row detail-row--last">
+                    <span class="detail-label">Total hours</span>
+                    <span class="detail-value">—</span>
+                </div>
+
+                <form class="att-actions" method="POST" action="{{ url_for('main.attendance') }}">
+                    <button class="btn-primary" type="submit" name="action" value="clock_in">Clock In</button>
+                    <button class="btn-outline" type="submit" name="action" value="clock_out">Clock Out</button>
+                </form>
+            </article>
+
+            <!-- This week: replace these rows with your backend data later -->
+            <article class="panel" aria-labelledby="week-title">
+                <div class="panel-head">
+                    <h2 id="week-title">This week</h2>
+                    <a class="panel-link" href="#">View all</a>
+                </div>
+
+                <ul class="week-list">
+                    <li class="week-item">
+                        <span class="week-day">Thursday</span>
+                        <span class="week-date">Dec 24</span>
+                        <span class="status-pill status-pill--green">Present</span>
+                    </li>
+                    <li class="week-item">
+                        <span class="week-day">Wednesday</span>
+                        <span class="week-date">Dec 23</span>
+                        <span class="status-pill status-pill--amber">Late</span>
+                    </li>
+                    <li class="week-item">
+                        <span class="week-day">Tuesday</span>
+                        <span class="week-date">Dec 22</span>
+                        <span class="status-pill status-pill--green">Present</span>
+                    </li>
+                    <li class="week-item">
+                        <span class="week-day">Monday</span>
+                        <span class="week-date">Dec 21</span>
+                        <span class="status-pill status-pill--violet">On leave</span>
+                    </li>
+                    <li class="week-item">
+                        <span class="week-day">Friday</span>
+                        <span class="week-date">Dec 18</span>
+                        <span class="status-pill status-pill--green">Present</span>
+                    </li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- Recent records: replace these rows with your backend data later -->
+        <section class="panel table-panel" aria-labelledby="records-title">
+            <div class="panel-head">
+                <h2 id="records-title">Recent attendance</h2>
+                <a class="panel-link" href="#">View all</a>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Date</th>
+                            <th scope="col">Day</th>
+                            <th scope="col">Clock in</th>
+                            <th scope="col">Clock out</th>
+                            <th scope="col">Total hours</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Dec 24, 2026</td>
+                            <td>Thursday</td>
+                            <td>08:00 AM</td>
+                            <td>05:00 PM</td>
+                            <td>8 hrs</td>
+                            <td><span class="status-pill status-pill--green">Present</span></td>
+                        </tr>
+                        <tr>
+                            <td>Dec 23, 2026</td>
+                            <td>Wednesday</td>
+                            <td>08:24 AM</td>
+                            <td>05:00 PM</td>
+                            <td>7.6 hrs</td>
+                            <td><span class="status-pill status-pill--amber">Late</span></td>
+                        </tr>
+                        <tr>
+                            <td>Dec 22, 2026</td>
+                            <td>Tuesday</td>
+                            <td>07:58 AM</td>
+                            <td>05:02 PM</td>
+                            <td>8 hrs</td>
+                            <td><span class="status-pill status-pill--green">Present</span></td>
+                        </tr>
+                        <tr>
+                            <td>Dec 21, 2026</td>
+                            <td>Monday</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>0 hrs</td>
+                            <td><span class="status-pill status-pill--violet">On leave</span></td>
+                        </tr>
+                        <tr>
+                            <td>Dec 18, 2026</td>
+                            <td>Friday</td>
+                            <td>08:03 AM</td>
+                            <td>05:00 PM</td>
+                            <td>8 hrs</td>
+                            <td><span class="status-pill status-pill--green">Present</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>
