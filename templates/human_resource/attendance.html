@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F0F0F">
+    <title>Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/navigation.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='human_resource/attendance.css') }}">
+</head>
+<body>
+
+<div class="app-layout">
+    {% include 'shared/human_resource_navigation.html' %}
+
+    <main class="app-main">
+        <header class="topbar">
+            <section class="page-head">
+                <h1>Attendance</h1>
+                <p>Monitor employee attendance and DTR records</p>
+            </section>
+        </header>
+
+        <section class="dtr-stats" aria-label="Summary">
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--green" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+                </span>
+                <p class="stat-label">Present today</p>
+                <p class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--violet" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </span>
+                <p class="stat-label">On leave today</p>
+                <p class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--rose" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                </span>
+                <p class="stat-label">Absent today</p>
+                <p class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--amber" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+                <p class="stat-label">Late today</p>
+                <p class="stat-value">0</p>
+            </div>
+        </section>
+
+        <section class="panel dtr-panel" aria-labelledby="dtr-title">
+            <div class="panel-head">
+                <h2 id="dtr-title">Daily Time Records</h2>
+                <a class="panel-link" href="#">Export</a>
+            </div>
+
+            <form class="dtr-filter" method="GET" action="{{ url_for('main.hr_attendance') }}">
+                <input class="filter-field" type="search" name="q" placeholder="Search employee..." aria-label="Search employee">
+                <input class="filter-field filter-date" type="date" name="date" aria-label="Filter by date">
+                <select class="filter-select" name="status" aria-label="Filter by status">
+                    <option value="">All status</option>
+                    <option value="present">Present</option>
+                    <option value="leave">On leave</option>
+                    <option value="absent">Absent</option>
+                    <option value="late">Late</option>
+                </select>
+                <button class="btn-filter" type="submit">Search</button>
+            </form>
+
+            <!-- DTR rows: replace these with your backend data later -->
+            <div class="table-wrap">
+                <table>
+                    <colgroup>
+                        <col class="col-employee">
+                        <col class="col-department">
+                        <col class="col-date">
+                        <col class="col-time">
+                        <col class="col-time col-break">
+                        <col class="col-time col-break">
+                        <col class="col-time">
+                        <col class="col-hours">
+                        <col class="col-status">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th scope="col">Employee</th>
+                            <th scope="col">Department</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Time in</th>
+                            <th scope="col">Break out</th>
+                            <th scope="col">Break in</th>
+                            <th scope="col">Time out</th>
+                            <th scope="col">Total hours</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <span class="emp-cell">
+                                    <span class="emp-avatar emp-avatar--violet" aria-hidden="true">JD</span>
+                                    <span>
+                                        <span class="emp-name">Juan Dela Cruz</span>
+                                        <span class="emp-id">EMP-001</span>
+                                    </span>
+                                </span>
+                            </td>
+                            <td>Human Resources</td>
+                            <td>Dec 24, 2026</td>
+                            <td>08:00 AM</td>
+                            <td>12:00 PM</td>
+                            <td>01:00 PM</td>
+                            <td>05:00 PM</td>
+                            <td>8 hrs</td>
+                            <td><span class="status-pill status-pill--green">Present</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="emp-cell">
+                                    <span class="emp-avatar emp-avatar--amber" aria-hidden="true">MS</span>
+                                    <span>
+                                        <span class="emp-name">Maria Santos</span>
+                                        <span class="emp-id">EMP-002</span>
+                                    </span>
+                                </span>
+                            </td>
+                            <td>Finance</td>
+                            <td>Dec 24, 2026</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>0 hrs</td>
+                            <td><span class="status-pill status-pill--violet">On leave</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="emp-cell">
+                                    <span class="emp-avatar emp-avatar--green" aria-hidden="true">JR</span>
+                                    <span>
+                                        <span class="emp-name">Jose Reyes</span>
+                                        <span class="emp-id">EMP-003</span>
+                                    </span>
+                                </span>
+                            </td>
+                            <td>Information Technology</td>
+                            <td>Dec 24, 2026</td>
+                            <td>08:24 AM</td>
+                            <td>12:00 PM</td>
+                            <td>01:00 PM</td>
+                            <td>05:00 PM</td>
+                            <td>7.6 hrs</td>
+                            <td><span class="status-pill status-pill--amber">Late</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="emp-cell">
+                                    <span class="emp-avatar emp-avatar--rose" aria-hidden="true">AL</span>
+                                    <span>
+                                        <span class="emp-name">Ana Lim</span>
+                                        <span class="emp-id">EMP-004</span>
+                                    </span>
+                                </span>
+                            </td>
+                            <td>Operations</td>
+                            <td>Dec 24, 2026</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>0 hrs</td>
+                            <td><span class="status-pill status-pill--rose">Absent</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="emp-cell">
+                                    <span class="emp-avatar emp-avatar--violet" aria-hidden="true">JD</span>
+                                    <span>
+                                        <span class="emp-name">Juan Dela Cruz</span>
+                                        <span class="emp-id">EMP-001</span>
+                                    </span>
+                                </span>
+                            </td>
+                            <td>Human Resources</td>
+                            <td>Dec 23, 2026</td>
+                            <td>07:58 AM</td>
+                            <td>12:00 PM</td>
+                            <td>01:00 PM</td>
+                            <td>05:02 PM</td>
+                            <td>8 hrs</td>
+                            <td><span class="status-pill status-pill--green">Present</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>

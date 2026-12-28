@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F0F0F">
+    <title>Employees</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/navigation.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='human_resource/employees.css') }}">
+</head>
+<body>
+
+<div class="app-layout">
+    {% include 'shared/human_resource_navigation.html' %}
+
+    <main class="app-main">
+        <header class="topbar">
+            <section class="page-head">
+                <h1>Employees</h1>
+                <p>View all employees and manage their positions</p>
+            </section>
+        </header>
+
+        <section class="emp-stats" aria-label="Summary">
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--violet" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <p class="stat-label">Total employees</p>
+                <p class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--green" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <p class="stat-label">Active employees</p>
+                <p class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--amber" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </span>
+                <p class="stat-label">On leave</p>
+                <p class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--green" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                </span>
+                <p class="stat-label">New hires this month</p>
+                <p class="stat-value">0</p>
+            </div>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="employees-title">
+            <div class="panel-head">
+                <h2 id="employees-title">Employee list</h2>
+                <a class="panel-link" href="#">Add employee</a>
+            </div>
+
+            <form class="search-bar" method="GET" action="{{ url_for('main.hr_employees') }}">
+                <input class="search-field" type="search" name="q" placeholder="Search employees..." aria-label="Search employees">
+                <select class="filter-select" name="department" aria-label="Filter by department">
+                    <option value="">All departments</option>
+                    <option value="Human Resources">Human Resources</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Operations">Operations</option>
+                </select>
+                <button class="btn-search" type="submit">Search</button>
+            </form>
+
+            <p class="promote-note">To promote an employee, select their new position in the list below and click <strong>Promote</strong>.</p>
+
+            <!-- Employee rows: replace these with your backend data later.
+                 Each row's form posts employee_id + new_position to this page. -->
+            <div class="table-wrap">
+                <table>
+                    <colgroup>
+                        <col class="col-employee">
+                        <col class="col-department">
+                        <col class="col-position">
+                        <col class="col-status">
+                        <col class="col-promote">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th scope="col">Employee</th>
+                            <th scope="col">Department</th>
+                            <th scope="col">Position</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Promote</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <span class="emp-cell">
+                                    <span class="emp-avatar emp-avatar--violet" aria-hidden="true">JD</span>
+                                    <span>
+                                        <span class="emp-name">Juan Dela Cruz</span>
+                                        <span class="emp-id">EMP-001</span>
+                                    </span>
+                                </span>
+                            </td>
+                            <td>Human Resources</td>
+                            <td>HR Staff</td>
+                            <td><span class="status-pill status-pill--green">Present</span></td>
+                            <td>
+                                <form class="promote-form" method="POST" action="{{ url_for('main.hr_employees') }}">
+                                    <input type="hidden" name="employee_id" value="EMP-001">
+                                    <select class="position-select" name="new_position" aria-label="New position for Juan Dela Cruz" required>
+                                        <option value="" selected>New position</option>
+                                        <option value="Senior HR Staff">Senior HR Staff</option>
+                                        <option value="Supervisor">Supervisor</option>
+                                        <option value="Team Lead">Team Lead</option>
+                                        <option value="Manager">Manager</option>
+                                    </select>
+                                    <button class="btn-promote" type="submit" name="action" value="promote">Promote</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="emp-cell">
+                                    <span class="emp-avatar emp-avatar--amber" aria-hidden="true">MS</span>
+                                    <span>
+                                        <span class="emp-name">Maria Santos</span>
+                                        <span class="emp-id">EMP-002</span>
+                                    </span>
+                                </span>
+                            </td>
+                            <td>Finance</td>
+                            <td>Accountant</td>
+                            <td><span class="status-pill status-pill--violet">On leave</span></td>
+                            <td>
+                                <form class="promote-form" method="POST" action="{{ url_for('main.hr_employees') }}">
+                                    <input type="hidden" name="employee_id" value="EMP-002">
+                                    <select class="position-select" name="new_position" aria-label="New position for Maria Santos" required>
+                                        <option value="" selected>New position</option>
+                                        <option value="Senior Accountant">Senior Accountant</option>
+                                        <option value="Supervisor">Supervisor</option>
+                                        <option value="Finance Manager">Finance Manager</option>
+                                    </select>
+                                    <button class="btn-promote" type="submit" name="action" value="promote">Promote</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="emp-cell">
+                                    <span class="emp-avatar emp-avatar--green" aria-hidden="true">JR</span>
+                                    <span>
+                                        <span class="emp-name">Jose Reyes</span>
+                                        <span class="emp-id">EMP-003</span>
+                                    </span>
+                                </span>
+                            </td>
+                            <td>Information Technology</td>
+                            <td>Developer</td>
+                            <td><span class="status-pill status-pill--green">Present</span></td>
+                            <td>
+                                <form class="promote-form" method="POST" action="{{ url_for('main.hr_employees') }}">
+                                    <input type="hidden" name="employee_id" value="EMP-003">
+                                    <select class="position-select" name="new_position" aria-label="New position for Jose Reyes" required>
+                                        <option value="" selected>New position</option>
+                                        <option value="Senior Developer">Senior Developer</option>
+                                        <option value="Team Lead">Team Lead</option>
+                                        <option value="IT Manager">IT Manager</option>
+                                    </select>
+                                    <button class="btn-promote" type="submit" name="action" value="promote">Promote</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="emp-cell">
+                                    <span class="emp-avatar emp-avatar--rose" aria-hidden="true">AL</span>
+                                    <span>
+                                        <span class="emp-name">Ana Lim</span>
+                                        <span class="emp-id">EMP-004</span>
+                                    </span>
+                                </span>
+                            </td>
+                            <td>Operations</td>
+                            <td>Coordinator</td>
+                            <td><span class="status-pill status-pill--green">Present</span></td>
+                            <td>
+                                <form class="promote-form" method="POST" action="{{ url_for('main.hr_employees') }}">
+                                    <input type="hidden" name="employee_id" value="EMP-004">
+                                    <select class="position-select" name="new_position" aria-label="New position for Ana Lim" required>
+                                        <option value="" selected>New position</option>
+                                        <option value="Senior Coordinator">Senior Coordinator</option>
+                                        <option value="Supervisor">Supervisor</option>
+                                        <option value="Operations Manager">Operations Manager</option>
+                                    </select>
+                                    <button class="btn-promote" type="submit" name="action" value="promote">Promote</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>

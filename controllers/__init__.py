@@ -4,7 +4,7 @@ from config import mysql
 
 main = Blueprint('main', __name__)
 
-from . import auth, employee
+from . import auth, employee, human_resource
 
 @main.route('/db')
 def connection():

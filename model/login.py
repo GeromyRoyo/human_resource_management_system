@@ -14,10 +14,10 @@ def register_account(fullname, email, password):
     cur = mysql.connection.cursor()
     hash = generate_password_hash(password)
     query = '''
-        INSERT INTO accounts (fullname, email, password)
-        values(%s,%s,%s)
+        INSERT INTO accounts (fullname, email, password,'position')
+        values(%s,%s,%s,%s)
     '''
-    cur.execute(query, (fullname,email,hash))
+    cur.execute(query, (fullname,email,hash, 'Employee'))
     mysql.connection.commit()
     cur.close()
     return True

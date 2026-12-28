@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F0F0F">
+    <title>Announcements</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/navigation.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='human_resource/announcements.css') }}">
+</head>
+<body>
+
+<div class="app-layout">
+    {% include 'shared/human_resource_navigation.html' %}
+
+    <main class="app-main">
+        <header class="topbar">
+            <section class="page-head">
+                <h1>Announcements</h1>
+                <p>Post and manage announcements for all employees</p>
+            </section>
+        </header>
+
+        <section class="announce-layout">
+            <!-- Post announcement: title/type/message are posted to the controller below -->
+            <article class="panel" aria-labelledby="post-title">
+                <div class="panel-head">
+                    <h2 id="post-title">Post announcement</h2>
+                </div>
+
+                <p class="form-intro">Choose the type of announcement so employees can quickly identify it — holiday, payroll, maintenance, policy, event, or general.</p>
+
+                <form method="POST" action="{{ url_for('main.hr_announcements') }}">
+                    <div class="field">
+                        <label for="title">Title</label>
+                        <input class="input" type="text" id="title" name="title"
+                               placeholder="Announcement title" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="type">Announcement type</label>
+                        <select class="input" id="type" name="type" required>
+                            <option value="" selected>Select type</option>
+                            <option value="general">General</option>
+                            <option value="holiday">Holiday</option>
+                            <option value="payroll">Payroll</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="policy">Policy</option>
+                            <option value="event">Event</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea class="input textarea" id="message" name="message" rows="5"
+                                  placeholder="Write your announcement details..." required></textarea>
+                    </div>
+
+                    <button class="btn-post" type="submit" name="action" value="post_announcement">Post announcement</button>
+                </form>
+            </article>
+
+            <!-- Published announcements: replace these items with your backend data later -->
+            <article class="panel" aria-labelledby="list-title">
+                <div class="panel-head">
+                    <h2 id="list-title">Published announcements</h2>
+                    <span class="panel-count">4 posted</span>
+                </div>
+
+                <ul class="announce-list">
+                    <li class="announce-item">
+                        <span class="ann-icon ann-icon--amber" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                        </span>
+                        <span class="ann-body">
+                            <span class="ann-top">
+                                <span class="ann-title">Office closed on December 25</span>
+                                <span class="type-pill type-pill--amber">Holiday</span>
+                            </span>
+                            <span class="ann-text">The office will be closed for the holiday. Work resumes on the next business day.</span>
+                            <span class="ann-meta">Dec 24, 2026 · HR Admin</span>
+                        </span>
+                    </li>
+
+                    <li class="announce-item">
+                        <span class="ann-icon ann-icon--green" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                        </span>
+                        <span class="ann-body">
+                            <span class="ann-top">
+                                <span class="ann-title">Payroll release schedule</span>
+                                <span class="type-pill type-pill--green">Payroll</span>
+                            </span>
+                            <span class="ann-text">Salaries will be released on December 30. Please verify your bank details.</span>
+                            <span class="ann-meta">Dec 23, 2026 · HR Admin</span>
+                        </span>
+                    </li>
+
+                    <li class="announce-item">
+                        <span class="ann-icon ann-icon--rose" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>
+                        </span>
+                        <span class="ann-body">
+                            <span class="ann-top">
+                                <span class="ann-title">System maintenance this Sunday</span>
+                                <span class="type-pill type-pill--rose">Maintenance</span>
+                            </span>
+                            <span class="ann-text">The portal will be unavailable from 2:00 AM to 4:00 AM for maintenance.</span>
+                            <span class="ann-meta">Dec 22, 2026 · HR Admin</span>
+                        </span>
+                    </li>
+
+                    <li class="announce-item">
+                        <span class="ann-icon ann-icon--violet" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </span>
+                        <span class="ann-body">
+                            <span class="ann-top">
+                                <span class="ann-title">Welcome to our new employees</span>
+                                <span class="type-pill type-pill--violet">General</span>
+                            </span>
+                            <span class="ann-text">Please join us in welcoming our newest team members this week.</span>
+                            <span class="ann-meta">Dec 20, 2026 · HR Admin</span>
+                        </span>
+                    </li>
+                </ul>
+            </article>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>
