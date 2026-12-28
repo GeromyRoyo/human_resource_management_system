@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Approval</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/navigation.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='employee/attendance.css') }}">
+</head>
+<body>
+<div class="app-layout">
+    {% include 'shared/human_resource_navigation.html' %}
+
+    <main class="app-main">
+        <header class="topbar">
+            <section class="page-head">
+                <h1>Leave Approval</h1>
+                <p>Approve or reject leave requests</p>
+            </section>
+        </header>
+
+        <section class="panel">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Employee</th><th>From</th><th>To</th><th>Reason</th><th>Status</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for item in leaves %}
+                        <tr>
+                            <td>{{ item.fullname }}</td>
+                            <td>{{ item.start_date }}</td>
+                            <td>{{ item.end_date }}</td>
+                            <td>{{ item.reason }}</td>
+                            <td><span class="status-pill status-pill--{{ {'Approved': 'green', 'Rejected': 'rose'}.get(item.status, 'amber') }}">{{ item.status }}</span></td>
+                            <td>
+                                <!-- buttons only show while pending -->
+                                {% if item.status == 'Pending' %}
+                                <form class="att-actions" method="POST">
+                                    {{ form.hidden_tag() }}
+                                    <input type="hidden" name="leave_id" value="{{ item.id }}">
+                                    <button class="btn-primary" name="status" value="Approved">Approve</button>
+                                    <button class="btn-outline" name="status" value="Rejected">Reject</button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="6">No requests yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

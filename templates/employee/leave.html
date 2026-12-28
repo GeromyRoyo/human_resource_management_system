@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Application</title>
+    <!-- reuses your leader's styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/navigation.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='employee/attendance.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='human_resource/announcements.css') }}">
+</head>
+<body>
+<div class="app-layout">
+    {% include 'shared/navigation.html' %}
+
+    <main class="app-main">
+        <header class="topbar">
+            <section class="page-head">
+                <h1>Leave Application</h1>
+                <p>File a leave and check its status</p>
+            </section>
+        </header>
+
+        <section class="panel">
+            <!-- success and error messages -->
+            {% for message in get_flashed_messages() %}
+                <p class="form-intro">{{ message }}</p>
+            {% endfor %}
+
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <div class="field">
+                    <label for="start_date">Start date</label>
+                    {{ form.start_date(class="input", style="color-scheme: dark") }}
+                </div>
+                <div class="field">
+                    <label for="end_date">End date</label>
+                    {{ form.end_date(class="input", style="color-scheme: dark") }}
+                </div>
+                <div class="field">
+                    <label for="reason">Reason</label>
+                    {{ form.reason(class="input textarea", maxlength=500) }}
+                </div>
+                <button class="btn-post" type="submit">Submit request</button>
+            </form>
+        </section>
+
+        <section class="panel table-panel">
+            <div class="panel-head"><h2>My requests</h2></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>From</th><th>To</th><th>Reason</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for item in leaves %}
+                        <tr>
+                            <td>{{ item.start_date }}</td>
+                            <td>{{ item.end_date }}</td>
+                            <td>{{ item.reason }}</td>
+                            <!-- green = approved, red = rejected, yellow = pending -->
+                            <td><span class="status-pill status-pill--{{ {'Approved': 'green', 'Rejected': 'rose'}.get(item.status, 'amber') }}">{{ item.status }}</span></td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4">No requests yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
