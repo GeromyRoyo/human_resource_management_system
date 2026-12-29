@@ -165,6 +165,17 @@ ALTER TABLE `attendance`
 --
 ALTER TABLE `payroll`
   ADD CONSTRAINT `fk_payroll_email` FOREIGN KEY (`email`) REFERENCES `accounts` (`email`) ON DELETE CASCADE ON UPDATE CASCADE;
+-- Leave Application and Leave Approval
+CREATE TABLE IF NOT EXISTS `leave_requests` (
+  `id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `email` varchar(150) NOT NULL,
+  `start_date` date NOT NULL,
+  `end_date` date NOT NULL,
+  `reason` varchar(500) NOT NULL,
+  `status` varchar(20) NOT NULL DEFAULT 'Pending',
+  FOREIGN KEY (`email`) REFERENCES `accounts` (`email`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
