@@ -1,0 +1,41 @@
+<dialog class="add-dialog" id="add-employee-dialog" aria-labelledby="add-employee-title">
+    <form method="POST" action="{{ url_for('main.hr_employees') }}">
+        <div class="panel-head">
+            <h2 id="add-employee-title">Add employee</h2>
+            <button class="dialog-close" id="add-employee-close" type="button" aria-label="Close dialog">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <div class="field">
+            <label for="new-fullname">Full name</label>
+            <input class="dialog-input" type="text" id="new-fullname" name="fullname" placeholder="Enter full name" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+            <label for="new-email">Email</label>
+            <input class="dialog-input" type="email" id="new-email" name="email" placeholder="Enter email address" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+            <label for="new-department">Department</label>
+            <select class="dialog-input" id="new-department" name="department" required>
+                <option value="" selected>Select department</option>
+                <option value="Human Resources">Human Resources</option>
+                <option value="Finance">Finance</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Operations">Operations</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="new-position">Position</label>
+            <input class="dialog-input" type="text" id="new-position" name="position" placeholder="Enter position" required>
+        </div>
+
+        <div class="dialog-actions">
+            <button class="btn-cancel" id="add-employee-cancel" type="button">Cancel</button>
+            <button class="btn-add" type="submit" name="action" value="add_employee">Add employee</button>
+        </div>
+    </form>
+</dialog>

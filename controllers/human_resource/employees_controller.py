@@ -11,4 +11,9 @@ def hr_employees():
         action = request.form.get('action', '')
         if action == 'promote':
             return redirect(url_for('main.hr_employees'))
+        if action == 'add_employee':
+            # TODO: insert the new employee into the DB from
+            # request.form['fullname'], ['email'], ['department'],
+            # ['position'].
+            return redirect(url_for('main.hr_employees'))
     return render_template('human_resource/employees.html')

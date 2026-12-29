@@ -69,8 +69,6 @@ CREATE TABLE `attendance` (
   `fullname` varchar(250) NOT NULL,
   `date` date NOT NULL,
   `time_in` time DEFAULT NULL,
-  `break_out` time DEFAULT NULL,
-  `break_in` time DEFAULT NULL,
   `time_out` time DEFAULT NULL,
   `total_hours` decimal(5,2) DEFAULT NULL,
   `status` enum('Present','Late','On leave','Absent') NOT NULL DEFAULT 'Present',
