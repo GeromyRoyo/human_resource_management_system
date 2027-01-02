@@ -21,6 +21,14 @@
             </section>
         </header>
 
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert--{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
         <section class="announce-layout">
             <!-- Post announcement: title/type/message are posted to the controller below -->
             <article class="panel" aria-labelledby="post-title">
@@ -60,69 +68,31 @@
                 </form>
             </article>
 
-            <!-- Published announcements: replace these items with your backend data later -->
+            <!-- Published announcements from model.announcement.get_announcements() -->
             <article class="panel" aria-labelledby="list-title">
                 <div class="panel-head">
                     <h2 id="list-title">Published announcements</h2>
-                    <span class="panel-count">4 posted</span>
+                    <span class="panel-count">{{ announcements|length }} posted</span>
                 </div>
 
                 <ul class="announce-list">
+                    {% for announcement in announcements %}
                     <li class="announce-item">
-                        <span class="ann-icon ann-icon--amber" aria-hidden="true">
+                        <span class="ann-icon {% if announcement.type == 'Payroll' %}ann-icon--green{% elif announcement.type == 'Maintenance' %}ann-icon--rose{% elif announcement.type == 'Policy' %}ann-icon--blue{% elif announcement.type == 'Event' %}ann-icon--teal{% elif announcement.type == 'Holiday' %}ann-icon--amber{% else %}ann-icon--violet{% endif %}" aria-hidden="true">
                             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
                         </span>
                         <span class="ann-body">
                             <span class="ann-top">
-                                <span class="ann-title">Office closed on December 25</span>
-                                <span class="type-pill type-pill--amber">Holiday</span>
+                                <span class="ann-title">{{ announcement.title }}</span>
+                                <span class="type-pill {% if announcement.type == 'Payroll' %}type-pill--green{% elif announcement.type == 'Maintenance' %}type-pill--rose{% elif announcement.type == 'Policy' %}type-pill--blue{% elif announcement.type == 'Event' %}type-pill--teal{% elif announcement.type == 'Holiday' %}type-pill--amber{% else %}type-pill--violet{% endif %}">{{ announcement.type }}</span>
                             </span>
-                            <span class="ann-text">The office will be closed for the holiday. Work resumes on the next business day.</span>
-                            <span class="ann-meta">Dec 24, 2026 · HR Admin</span>
+                            <span class="ann-text">{{ announcement.message }}</span>
+                            <span class="ann-meta">{{ announcement.timestamp.strftime('%b %d, %Y') if announcement.timestamp else '—' }} · {{ announcement.created_by }}</span>
                         </span>
                     </li>
-
-                    <li class="announce-item">
-                        <span class="ann-icon ann-icon--green" aria-hidden="true">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-                        </span>
-                        <span class="ann-body">
-                            <span class="ann-top">
-                                <span class="ann-title">Payroll release schedule</span>
-                                <span class="type-pill type-pill--green">Payroll</span>
-                            </span>
-                            <span class="ann-text">Salaries will be released on December 30. Please verify your bank details.</span>
-                            <span class="ann-meta">Dec 23, 2026 · HR Admin</span>
-                        </span>
-                    </li>
-
-                    <li class="announce-item">
-                        <span class="ann-icon ann-icon--rose" aria-hidden="true">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>
-                        </span>
-                        <span class="ann-body">
-                            <span class="ann-top">
-                                <span class="ann-title">System maintenance this Sunday</span>
-                                <span class="type-pill type-pill--rose">Maintenance</span>
-                            </span>
-                            <span class="ann-text">The portal will be unavailable from 2:00 AM to 4:00 AM for maintenance.</span>
-                            <span class="ann-meta">Dec 22, 2026 · HR Admin</span>
-                        </span>
-                    </li>
-
-                    <li class="announce-item">
-                        <span class="ann-icon ann-icon--violet" aria-hidden="true">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                        </span>
-                        <span class="ann-body">
-                            <span class="ann-top">
-                                <span class="ann-title">Welcome to our new employees</span>
-                                <span class="type-pill type-pill--violet">General</span>
-                            </span>
-                            <span class="ann-text">Please join us in welcoming our newest team members this week.</span>
-                            <span class="ann-meta">Dec 20, 2026 · HR Admin</span>
-                        </span>
-                    </li>
+                    {% else %}
+                    <li class="announce-item"><span class="ann-text">No announcements yet.</span></li>
+                    {% endfor %}
                 </ul>
             </article>
         </section>

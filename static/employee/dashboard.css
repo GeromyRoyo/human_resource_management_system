@@ -117,6 +117,7 @@
 .notice-icon--amber { background: rgba(245, 158, 11, .15); color: #fbbf24; }
 .notice-icon--rose { background: rgba(244, 63, 94, .14); color: #fb7185; }
 .notice-icon--violet { background: rgba(139, 92, 246, .15); color: #a78bfa; }
+.notice-icon--teal { background: rgba(45, 212, 191, .14); color: #2dd4bf; }
 
 .notice-body { flex: 1; min-width: 0; }
 

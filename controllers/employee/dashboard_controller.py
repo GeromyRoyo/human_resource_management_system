@@ -1,7 +1,13 @@
-from flask import render_template, request, redirect, url_for
+from flask import render_template, request, redirect, url_for, session
 from .. import main
+from model.dashboard import dashboard_employee
+from model.announcement import five_announcenment
 
-
-@main.route('/employee/dashboard')
+@main.route('/employee/dashboard', methods=["GET"])
 def dashboard():
-    return render_template('employee/dashboard.html')
+    email = session.get('email', '')
+    return render_template(
+        'employee/dashboard.html', 
+        stats=dashboard_employee(email),
+        announcement=five_announcenment()
+    ) 

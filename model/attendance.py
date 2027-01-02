@@ -106,6 +106,15 @@ def get_monthly_stats(email):
         key = keymap.get(row['status'])
         if key:
             stats[key] = row['total']
+
+    #checking for on leave
+    cur.execute('''
+        SELECT status, COUNT(*) AS total_leave 
+        FROM leave_requests WHERE email = %s AND MONTH(start_date) = MONTH(CURDATE())
+     ''', (email,))
+    row = cur.fetchone()
+    if row['total_leave'] is not None:
+      stats['on_leave'] = row['total_leave']
     cur.close()
     return stats
 

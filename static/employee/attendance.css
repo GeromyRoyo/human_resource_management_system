@@ -24,10 +24,15 @@
 .alert--success { border-color: rgba(52, 211, 153, .35); background: rgba(16, 185, 129, .12); color: #6ee7b7; }
 
 /* ---------- Summary cards ---------- */
+/* Summary cards fill the full width as equal flex items */
 .att-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
     gap: 16px;
+    width: 100%;
+}
+.att-stats .stat-card {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .stat-card {
@@ -256,10 +261,6 @@ tbody tr:hover td { background: #1a1a1a; }
 .hour-text { margin: 0; color: #a3a3a3; font-size: 13px; line-height: 1.45; }
 
 /* ---------- Responsive attendance content ---------- */
-@media (max-width: 1100px) {
-    .att-stats { grid-template-columns: repeat(2, 1fr); }
-}
-
 @media (max-width: 980px) {
     .att-flex { flex-direction: column; }
     .att-flex .today-panel,
@@ -268,6 +269,7 @@ tbody tr:hover td { background: #1a1a1a; }
 }
 
 @media (max-width: 640px) {
-    .att-stats { grid-template-columns: 1fr; }
+    .att-stats { flex-direction: column; }
+    .att-stats .stat-card { flex: none; width: 100%; }
     .att-actions { flex-direction: column; }
 }

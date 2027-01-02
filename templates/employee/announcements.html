@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F0F0F">
+    <title>Announcements</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='shared/navigation.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='employee/announcements.css') }}">
+</head>
+<body>
+
+<div class="app-layout">
+    {% include 'shared/navigation.html' %}
+
+    <main class="app-main">
+        <header class="topbar">
+            <section class="page-head">
+                <h1>Announcements</h1>
+                <p>Latest announcements from Human Resources</p>
+            </section>
+        </header>
+
+        <section class="panel announcements-panel" aria-labelledby="list-title">
+            <div class="panel-head">
+                <h2 id="list-title">All announcements</h2>
+                <span class="panel-count">{{ announcements|length }} posted</span>
+            </div>
+
+            <ul class="announce-list">
+                {% for announcement in announcements %}
+                <li class="announce-item">
+                    <span class="ann-icon {% if announcement.type == 'Payroll' %}ann-icon--green{% elif announcement.type == 'Maintenance' %}ann-icon--rose{% elif announcement.type == 'Policy' %}ann-icon--blue{% elif announcement.type == 'Event' %}ann-icon--teal{% elif announcement.type == 'Holiday' %}ann-icon--amber{% else %}ann-icon--violet{% endif %}" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                    </span>
+                    <span class="ann-body">
+                        <span class="ann-top">
+                            <span class="ann-title">{{ announcement.title }}</span>
+                            <span class="type-pill {% if announcement.type == 'Payroll' %}type-pill--green{% elif announcement.type == 'Maintenance' %}type-pill--rose{% elif announcement.type == 'Policy' %}type-pill--blue{% elif announcement.type == 'Event' %}type-pill--teal{% elif announcement.type == 'Holiday' %}type-pill--amber{% else %}type-pill--violet{% endif %}">{{ announcement.type }}</span>
+                        </span>
+                        <span class="ann-text">{{ announcement.message }}</span>
+                        <span class="ann-meta">{{ announcement.timestamp.strftime('%b %d, %Y') if announcement.timestamp else '—' }} · {{ announcement.created_by }}</span>
+                    </span>
+                </li>
+                {% else %}
+                <li class="announce-item"><span class="ann-text">No announcements yet.</span></li>
+                {% endfor %}
+            </ul>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>
